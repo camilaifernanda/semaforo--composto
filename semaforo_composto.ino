@@ -1,0 +1,45 @@
+const int carroVermelho = 10; [cite: 1]
+const int carroAmarelo = 9;   [cite: 2]
+const int carroVerde = 8;     [cite: 3]
+const int pedVermelho = 7;    [cite: 4]
+const int pedVerde = 6;       [cite: 5]
+
+void setup() {
+  // Configuração dos pinos como saída [cite: 6, 7, 8, 9, 10, 11]
+  pinMode(carroVermelho, OUTPUT); [cite: 7]
+  pinMode(carroAmarelo, OUTPUT);  [cite: 8]
+  pinMode(carroVerde, OUTPUT);    [cite: 9]
+  pinMode(pedVermelho, OUTPUT);   [cite: 10]
+  pinMode(pedVerde, OUTPUT);      [cite: 11]
+} [cite: 12]
+
+void loop() {
+  // 1. Carro VERDE / Pedestre VERMELHO [cite: 13, 14]
+  digitalWrite(carroVerde, HIGH);   [cite: 15]
+  digitalWrite(carroAmarelo, LOW);  [cite: 16]
+  digitalWrite(carroVermelho, LOW); [cite: 17]
+  digitalWrite(pedVerde, LOW);      [cite: 18]
+  digitalWrite(pedVermelho, HIGH);  [cite: 19]
+  delay(5000);                      [cite: 20]
+
+  // 2. Carro AMARELO / Pedestre VERMELHO [cite: 21]
+  digitalWrite(carroVerde, LOW);     [cite: 22]
+  digitalWrite(carroAmarelo, HIGH);  [cite: 23]
+  delay(2000);                       [cite: 24]
+
+  // 3. Carro VERMELHO / Pedestre VERDE [cite: 25]
+  digitalWrite(carroAmarelo, LOW);   [cite: 26]
+  digitalWrite(carroVermelho, HIGH); [cite: 27]
+  digitalWrite(pedVermelho, LOW);    [cite: 28]
+  digitalWrite(pedVerde, HIGH);      [cite: 29]
+  delay(5000);                       [cite: 30]
+
+  // 4. Pisca Pedestre VERMELHO antes de fechar [cite: 31]
+  digitalWrite(pedVerde, LOW);       [cite: 32]
+  for(int i = 0; i < 3; i++) {       [cite: 33]
+    digitalWrite(pedVermelho, HIGH); [cite: 34]
+    delay(400);                      [cite: 35]
+    digitalWrite(pedVermelho, LOW);  [cite: 36]
+    delay(400);                      [cite: 37]
+  }
+} [cite: 39]
